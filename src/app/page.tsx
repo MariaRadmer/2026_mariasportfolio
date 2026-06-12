@@ -196,6 +196,22 @@ export default function Home() {
 }
 
 /* ---------------- COMPONENT ---------------- */
+type Button = {
+  label: string;
+  href: string;
+  primary?: boolean;
+};
+
+type ProjectCardProps = {
+  title: string;
+  role: string;
+  desc: string;
+  details?: string;
+  tags: string[];
+  images?: string[];
+  video?: string;
+  buttons?: Button[];
+};
 
 function ProjectCard({
   title,
@@ -206,7 +222,7 @@ function ProjectCard({
   images,
   video,
   buttons = [],
-}) {
+}: ProjectCardProps) {
   return (
     <div className="mb-24 rounded-3xl border border-emerald-900 bg-[#0F2418] p-8">
       <h3 className="text-3xl font-bold">{title}</h3>
